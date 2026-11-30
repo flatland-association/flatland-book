@@ -14,7 +14,7 @@ Using this function, networks are generally generated using the following steps:
 
 Find more details and illustrations for the different steps below.  
 
-From a graph theoretical perspective we have tightly connected node clusters (cities) which are then connected to their nearest neighbors. Due to the limited spatial resolution of the grid, the overlapping of paths then dynamically merges edges and generates additional nodes between the cities. 
+From a graph-theoretical perspective we have tightly connected node clusters (cities) which are then connected to their nearest neighbors. Due to the limited spatial resolution of the grid, the overlapping of paths then dynamically merges edges and generates additional nodes between the cities. 
 
 
 Parameters
@@ -36,7 +36,7 @@ For the sake of this documentation we consider a generation on a grid of size $2
 | --- | --- | --- | --- | --- | --- |
 | 3 | 2 | 1 | | 3 | $7 \times 7$
 
-We note that, for the sake of internal calculations, north and west are considered to be in positive direction. Meaning maps displaying the cells from $(0,0)$ at the top left are (counterintuitively) oriented such that south points up, north points down, west points right, and east points left.  
+We note that, for the sake of internal calculations, north and west are considered to be in positive direction. This means maps displaying the cells from $(0,0)$ at the top left are (counterintuitively) oriented such that south points up, north points down, west points right, and east points left.  
 
 City Placement
 -------------------------
@@ -60,7 +60,7 @@ See below the steps of generating three cities:
 <img src="figs/city_gen/city_gen_C.png" alt="gen C" width="32%"/>
 </div>
 <figcaption>
-    Steps of the generation of three Cities A, B, and C. Only green cells remain valid city center choices. 
+    Steps of the generation of three cities A, B, and C. Only green cells remain valid city center choices. 
 </figcaption>
 </figure>
 
@@ -68,12 +68,12 @@ See below the steps of generating three cities:
 Inner and Outer Connection Points
 -------------------------
 
-Inner and outer connection points are added at the borders of the cities on two opposing cardinal directions according to the orientation of the city, which is defined by the direction of its nearest neighbor (by manhattan distance). 
+Inner and outer connection points are added at the borders of the cities on two opposing cardinal directions according to the orientation of the city, which is defined by the direction of its nearest neighbor (by Manhattan distance). 
 
 <figure>
 <img src="figs/connections/city_neighbors.png" alt="neighbors" width="40%"/>
 <figcaption>
-    City A is checking its manhattan distance to B and C and identifying C as its closest neighbor.
+    City A is checking its Manhattan distance to B and C and identifying C as its closest neighbor.
 </figcaption>
 </figure>
 
@@ -96,14 +96,14 @@ See below how this plays out for our example:
 Pathfinding between Cities 
 -------------------------
 
-For each city for each cardinal direction, the nearest city in that direction is found. If no city exists, the nearest one 90 degrees counterclockwise, then 90 degrees clockwise is chosen. In each city for each each outer connection point the outer connection point with the closest (manhattan) distance of the in this way found other city is identified. These two outer connection points of different cities are then connected via a rail path. This path is found using an A* path-finding algorithm with a manhattan distance heuristic only allowing cells which are not part of cities and with a penalty on choosing cells which already contain rails (giving them $+1$ distance cost in the heuristic). This process is repeated for each city and each outer connection point. As the rails placed in this way may overwrite existing rail paths, resulting in invalid transitions, some rail cells will need to be fixed later adding switches to allow for all necessary transitions. 
+For each city for each cardinal direction, the nearest city in that direction is found. If no city exists, the nearest one 90 degrees counterclockwise, then 90 degrees clockwise is chosen. In each city for each outer connection point the outer connection point with the closest (Manhattan) distance of the in this way found other city is identified. These two outer connection points of different cities are then connected via a rail path. This path is found using an A* path-finding algorithm with a Manhattan distance heuristic only allowing cells which are not part of cities and with a penalty on choosing cells which already contain rails (giving them $+1$ distance cost in the heuristic). This process is repeated for each city and each outer connection point. As the rails placed in this way may overwrite existing rail paths, resulting in invalid transitions, some rail cells will need to be fixed later adding switches to allow for all necessary transitions. 
 
 See below how this plays out for our example:
 
 <figure>
 <img src="figs/paths/path_A_B.png" alt="" width="60%"/>
 <figcaption>
-    As the first path the right (west) outer connection point of City A connects to the closest city in that cardinal direction. As there is no more city further right (west), it looks counterclockwise and chooses City B. The closest outer connection point of City B is the lower (north) right one, which is why the pathfinding algorithm finds a closed path between these two outer connection points and places rails/transitions there. 
+    As the first path, the right (west) outer connection point of City A connects to the closest city in that cardinal direction. As there is no more city further right (west), it looks counterclockwise and chooses City B. The closest outer connection point of City B is the lower (north) right one, which is why the pathfinding algorithm finds a closed path between these two outer connection points and places rails/transitions there. 
 </figcaption>
 </figure>
 <figure>
@@ -115,21 +115,21 @@ See below how this plays out for our example:
 <figure>
 <img src="figs/paths/path_B_A.png" alt="" width="60%"/>
 <figcaption>
-    The third path starts at the upper (south) left outer connection point of City B. It finds to connect to the left (east) outer connection point of City A. The path requires the crossover over existing rails, which is discouraged by the pathfinding algorithm but might be necessary. The new transitions are simply added to the existing transitions of the cell with might, but not necessarily does, result in a valid transition / switch. 
+    The third path starts at the upper (south) left outer connection point of City B. It finds to connect to the left (east) outer connection point of City A. The path requires the crossover over existing rails, which is discouraged by the pathfinding algorithm but might be necessary. The new transitions are simply added to the existing transitions of the cell, which might, but not necessarily does, result in a valid transition / switch. 
 </figcaption>
 </figure>
 
 <figure>
 <img src="figs/paths/path_all.png" alt="" width="60%"/>
 <figcaption>
-    The pathfinding is repeated for every outer connection point of every city. After all paths are drawn, some invalid transitions exist, which will need do be fixed later.
+    The pathfinding is repeated for every outer connection point of every city. After all paths are drawn, some invalid transitions exist, which will need to be fixed later.
 </figcaption>
 </figure>
 
 Inner Cities & Train Stations 
 -------------------------
 
-In each cities the inner connection points are connected by straight rail paths. Train stations are places in the middle of these paths and parallel stations/tracks per city labeled starting from 0. Parallel tracks are connected with each other and inner connections points are connected to outer connection points in straight lines (where they both exist). The way these connections are build might result in invalid transitions which are then fixed later. 
+In each city the inner connection points are connected by straight rail paths. Train stations are placed in the middle of these paths and parallel stations/tracks per city labeled starting from 0. Parallel tracks are connected with each other and inner connection points are connected to outer connection points in straight lines (where they both exist). The way these connections are built might result in invalid transitions which are then fixed later. 
 
 See below how this plays out for our example:
 
@@ -150,14 +150,14 @@ See below how this plays out for our example:
 
 Fixing Transitions 
 -------------------------
-All cells which are in cities and part of the connections between cities are checked if their transitions are valid. Invalid transitions are fixed in the process creating switches. Resulting crossings might be level-free. 
+All cells that are in cities and part of the connections between cities are checked if their transitions are valid. Invalid transitions are fixed in the process creating switches. Resulting crossings might be level-free. 
 
 See below how this plays out for our example:
 
 <figure>
 <img src="figs/fixed_paths.png" alt="" width="60%"/>
 <figcaption>
-    After checking and fixing all cells of cities and paths all transitions are valid. 
+    After checking and fixing all cells of cities and paths, all transitions are valid. 
 </figcaption>
 </figure>
 
