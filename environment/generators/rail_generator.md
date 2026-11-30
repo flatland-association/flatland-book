@@ -5,12 +5,12 @@ Flatland provides the [`sparse_rail_generator`](https://github.com/flatland-asso
 
 Using this function, networks are generally generated using the following steps:
 <ol>
-  <li>Cities (square areas of fixed "radius") are placed randomly on the map</li>
-  <li>Cities are vested with inner and outer connection points towards and away from its closest neighbor</li>
-  <li>Rails are placed on (shortest) paths connecting outer connection points of closest cities </li>
-  <li>Rails are placed connecting inner connection points with parallel rails and train stations (resp. tracks) in the middle </li>
-  <li>Rail transitions are fixed (as their placement does not preserve transition validity)  </li>
-</ol> 
+  <li><a href="#city-placement">Cities (square areas of fixed "radius") are placed randomly on the map</a></li>
+  <li><a href="#inner-and-outer-connection-points">Cities are vested with inner and outer connection points towards and away from its closest neighbor</a></li>
+  <li><a href="#pathfinding-between-cities">Rails are placed on (shortest) paths connecting outer connection points of closest cities</a></li>
+  <li><a href="#inner-cities--train-stations">Rails are placed connecting inner connection points with parallel rails and train stations (resp. tracks) in the middle</a></li>
+  <li><a href="#fixing-transitions">Rail transitions are fixed (as their placement does not preserve transition validity)</a></li>
+</ol>
 
 Find more details and illustrations for the different steps below.  
 
@@ -28,7 +28,7 @@ The following parameters are most-relevant for the basic functionality of the ge
 | `max_rails_between_cities`  | $n_\text{inter}$ | Number of connection points at city borders  | 
 | `max_rail_pairs_in_city`    | $n_\text{inner}$ | Number of parallel tracks in the city        | 
 
-The size of cities is given by their radius $r_\text{city} = n_\text{inner} + 2$, chosen such that there is sufficient space for tracks and connection points. This results in square cities of size  $(2\,r_\text{city}+1) \times (2\,r_\text{city}+1)$. 
+The size of cities is given by their radius $r_\text{city} = n_\text{inner} + 2$, chosen such that there is sufficient space for tracks and connection points. This results in square cities of size  $(2 r_\text{city}+1) \times (2 r_\text{city}+1)$. 
 
 For the sake of this documentation we consider a generation on a grid of size $20 \times 20$ with the following parameters:
 
@@ -41,7 +41,7 @@ We note that, for the sake of internal calculations, north and west are consider
 City Placement
 -------------------------
 
-Cities are placed randomly (or evenly) on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2\,(r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
+Cities are placed randomly (or evenly) on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2 (r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
 
 In our example, this means that after 3 placed cities there is no valid place anymore to place another city. Hence, even if we planned more cities, the generator would not be able to place them. In fact, with a different random placement of the first cities, generation might break down even earlier. 
 
