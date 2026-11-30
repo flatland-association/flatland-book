@@ -41,11 +41,13 @@ We note that, for the sake of internal calculations, north and west are consider
 City Placement
 -------------------------
 
-Cities are placed randomly (or evenly) on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2 (r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
+Cities are placed randomly on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2 (r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
 
 In our example, this means that after 3 placed cities there is no valid place anymore to place another city. Hence, even if we planned more cities, the generator would not be able to place them. In fact, with a different random placement of the first cities, generation might break down even earlier. 
 
-See below the steps of generating three cities:
+Alternatively, if you want to place the cities evenly, setting the optional parameter `grid_mode = True` changes the generation to a different algorithm placing cities on a regular grid. 
+
+See below the steps of generating three cities (using the default `grid_mode = False`):
 
 <figure>
 <img src="figs/city_gen/city_gen_empty.png" alt="empty" width="35%"/>
