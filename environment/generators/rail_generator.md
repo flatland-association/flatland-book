@@ -9,10 +9,10 @@ Using this function, networks are generally generated using the following steps:
   <li>Cities are vested with inner and outer connection points towards and away from its closest neighbor</li>
   <li>Rails are placed on (shortest) paths connecting outer connection points of closest cities </li>
   <li>Rails are placed connecting inner connection points with parallel rails and train stations (resp. tracks) in the middle </li>
-  <li>Rail transitions are fixed (as their placement does not preserves transition validity)  </li>
+  <li>Rail transitions are fixed (as their placement does not preserve transition validity)  </li>
 </ol> 
 
-Find more details and illustrations for  to the different steps below.  
+Find more details and illustrations for the different steps below.  
 
 From a graph theoretical perspective we have tightly connected node clusters (cities) which are then connected to their nearest neighbors. Due to the limited spacial resolution of the grid, the overlapping of paths then dynamically merges edges and generates additional nodes between the cities. 
 
@@ -20,7 +20,14 @@ From a graph theoretical perspective we have tightly connected node clusters (ci
 Parameters
 -------------------------
 
-The following parameters are most-relevant for the basic functionality of the generation of the random networks  
+The following parameters are most-relevant for the basic functionality of the generation of the random networks: 
+
+| Code Parameter | Math | Description | Example value |
+| :----------------| :------: | :---- | ----: | 
+| `max_num_cities`            | $n_\text{city}$  | Number of cities                             | $n_\text{city}=3$
+| `max_rails_between_cities`  | $n_\text{inter}$ | Number of connection points at city borders  | $n_\text{inter}=2$
+| `max_rail_pairs_in_city`    | $n_\text{inner}$ | Number of parallel tracks in the city        | $n_\text{inner}=1$
+
 
 - Number of cities $n_\text{city}$ (parameter: `max_num_cities`). 
 
@@ -28,7 +35,7 @@ The following parameters are most-relevant for the basic functionality of the ge
 
 - Number of parallel tracks in the city $n_\text{inner}$ (parameter: `max_rail_pairs_in_city`).
 
-The size of cities is given by their radius $r_\text{city} = n_\text{inner} + 2$, chosen such that there is sufficient space for tracks and connection points. This results in square cities of size  $(2~r_\text{city}+1) \times (2~r_\text{city}+1)$. 
+The size of cities is given by their radius $r_\text{city} = n_\text{inner} + 2$, chosen such that there is sufficient space for tracks and connection points. This results in square cities of size  $(2\,r_\text{city}+1) \times (2\,r_\text{city}+1)$. 
 
 For the sake of this documentation we consider a generation on a grid of size $20 \times 20$ with $n_\text{city}=3$, $n_\text{inner}=1$, $n_\text{inter}=2$. The cities will thus have the radius $r_\text{city} = 3$ and a total size of $7 \times 7$. 
 
@@ -37,7 +44,7 @@ We note that for the sake of internal calculations north and west are considered
 City Placement
 -------------------------
 
-Cities are placed randomly (or evenly) on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2~(r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
+Cities are placed randomly (or evenly) on the grid of given height and width. Coordinates with $r_\text{city}+1$ distance to the borders or $2\,(r_\text{city}+1)$ to other city centers are excluded, such that cities do not overlap and have sufficient distance between each other and the borders. Generation stops when no cities are able to be placed anymore or $n_\text{city}$ is reached. 
 
 In our example this means that after 3 placed cities there is no valid place anymore to place another city. Hence even if we planned more cities the generator would not be able to place them. Infact, with a different random placement of the first cities generation might break down even earlier. 
 
@@ -69,7 +76,7 @@ Inner and outer connection points are added at the borders of the cities on two 
 <figure>
 <img src="figs/connections/city_neigbors.png" alt="neighbors" width="40%"/>
 <figcaption>
-    City A is checking its manhattan distance to B and C and identifying C as its closest neighor.
+    City A is checking its manhattan distance to B and C and identifying C as its closest neighbor.
 </figcaption>
 </figure>
 
