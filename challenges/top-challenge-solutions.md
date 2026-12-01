@@ -85,11 +85,10 @@ AMLD 2021 Flatland Challenge
 NeurIPS 2020 Edition
 ---
 
-[Winners of the Challenge and Community Prize](https://discourse.aicrowd.com/t/neurips-2020-flatland-winners/4010?u=masterscrat)
+The Winners of the Challenge and Community Prize are presented [here](https://discourse.aicrowd.com/t/neurips-2020-flatland-winners/4010?u=masterscrat). This challenge for the first time featured independent Reinforced Learning (RL) and non-RL tracks and prices. 
 
 The top solutions from this challenge are summarized in the paper [Flatland competition 2020: MAPF and MARL for efficient train coordination on a grid world](https://proceedings.mlr.press/v133/laurent21a.html).
 
-For the first time independent Reinforced Learning (RL) and non-RL tracks. 
 
 ### First place 🥇 (non-RL and overall)
 
