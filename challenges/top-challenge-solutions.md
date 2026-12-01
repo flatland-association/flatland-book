@@ -87,27 +87,33 @@ NeurIPS 2020 Edition
 
 [Winners of the Challenge and Community Prize](https://discourse.aicrowd.com/t/neurips-2020-flatland-winners/4010?u=masterscrat)
 
-The top solutions from this challenge are summarized in the paper [Flatland competition 2020: MAPF and MARL for efficient train coordination on a grid world](https://proceedings.mlr.press/v133/laurent21a.html) (Laurent et al., NeurIPS 2020 Competition and Demonstration Track, PMLR v133, 2021).
+The top solutions from this challenge are summarized in the paper [Flatland competition 2020: MAPF and MARL for efficient train coordination on a grid world](https://proceedings.mlr.press/v133/laurent21a.html).
+
+For the first time independent Reinforced Learning (RL) and non-RL tracks. 
+
+### First place 🥇 (non-RL and overall)
+
+- Participant: [An_old_driver](https://www.aicrowd.com/challenges/flatland/teams/An_Old_Driver) 
+
+- See also: [Scalable Rail Planning and Replanning: Winning the 2020 Flatland Challenge](https://ojs.aaai.org/index.php/ICAPS/article/view/15994) 
 
 
-### First place 🥇
+### First place 🥇 (RL)
 
-- Participant:
- 
-- Repository: 
+- Participant: [JBR_HSE](https://www.aicrowd.com/challenges/flatland/teams/JBR_HSE) 
 
 
-### Second place 🥈
+### Second place 🥈 (RL)
 
-- Participant:
- 
-- Repository: 
+- Participant: [Netcetera / ai-team-flatland](https://www.aicrowd.com/participants/ai-team-flatland-netcetera)
 
-### Third place 🥉
+### Third place 🥉 (RL)
 
-- Participant:
+- Participant: [SSG-RL](https://www.aicrowd.com/challenges/flatland/teams/SSG-RL)
 
-- Repository: 
+### Fourth place (RL)
+
+- Participant: [MARMot-Lab-NUS)](https://www.aicrowd.com/challenges/flatland/teams/MARMot-Lab-NUS)
 
 2019 Edition
 ---
@@ -118,7 +124,7 @@ You can read the full [challenge retrospective](https://www.aicrowd.com/blogs/fl
 
 - Participant: [mugurelionut](https://www.aicrowd.com/participants/mugurelionut)
 
-- Repository: [gitlab.aicrowd.com/mugurelionut/flatland-challenge-starter-kit](https://gitlab.aicrowd.com/mugurelionut/flatland-challenge-starter-kit)
+<!--- - Repository: [gitlab.aicrowd.com/mugurelionut/flatland-challenge-starter-kit](https://gitlab.aicrowd.com/mugurelionut/flatland-challenge-starter-kit) --->
 
 - See also: [Winner's Perspective: Interview with Mugurel](https://www.aicrowd.com/blogs/flatland-mugurel)
 
@@ -138,6 +144,6 @@ You can read the full [challenge retrospective](https://www.aicrowd.com/blogs/fl
 
 - Participant: [wwwjon](https://www.aicrowd.com/participants/wwwjon)
 
-- See also his [master thesis](https://orix.ost.ch/handle/20.500.14978/19841) 
+- See also his [Master thesis](https://orix.ost.ch/handle/20.500.14978/19841) 
 
  [//]: # ( old link: https://eprints.hsr.ch/855/ )
