@@ -40,6 +40,7 @@ parts:
         sections:
           - file: environment/generators/rail_generator
           - file: environment/environment/stations_links
+          - file: environment/environment/timetables
       - file: environment/observation_builder
         sections:
           - file: environment/observation_builder/provided_observations
