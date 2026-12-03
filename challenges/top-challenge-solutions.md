@@ -112,7 +112,7 @@ The top solutions from this challenge are summarized in the paper [Flatland comp
 
 - Participant: [MARMot-Lab-NUS](https://www.aicrowd.com/challenges/flatland/teams/MARMot-Lab-NUS)
 
-2019 Edition
+2019 Flatland Challenge
 ---
 
 You can read the full [challenge retrospective](https://www.aicrowd.com/blogs/flatland-summary) on the AIcrowd blog, and watch the presentation from the organizers and winners at the [AMLD 2019 conference](https://www.youtube.com/watch?v=rGzXsOC7qXg).
