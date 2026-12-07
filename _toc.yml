@@ -97,6 +97,7 @@ parts:
       - file: resources/youtube
       - file: resources/community-projects
         sections:
+          - file: resources/community-projects/non-programmable-intreface
           - file: resources/community-projects/template
       - file: resources/travelwise
         sections:
