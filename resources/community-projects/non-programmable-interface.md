@@ -1,4 +1,4 @@
-# Project Template
+# Non-programmable interface
 
 <!--
 How to use this template:
@@ -10,22 +10,23 @@ How to use this template:
 
 - **Goal:** Make flatland features and frameworks available to non-programmers through a natural language interface.
 - **Status:** idea
-- **Contact:** _Name, GitHub handle or e-mail_
-- **Tag:** `project:npi`
-
-> Use the tag as a GitHub label (or in the title, e.g. `[npi]`) on all issues and pull requests that belong to this project, in any Flatland repository.
+- **Contact:** _@manuschn_
+- **Tag:** `non-prog-int`
 
 ## Goal
 
-To use flatland today, you need some programming skills.
+To use flatland today, you need at least some programming skills.
 We want to make flatland accessible to a broader, non-technical audience:
-- people interested to understand how machine learning and simulations work, e.g. students
+
+- people interested in understanding how machine learning and simulations work, e.g. students
 - people interested or working in railway
 - people new to railway capacity management
 - people exploring new appraoches to capacity management, in particual timetable generation and dispatching
+
 Users learn how flatland works conceptually, what they can and cannot do with it, and can deliberitely design experiments with sensible results.
 The interface should be usable without any commercial LLM.
-7 out of 10 test users can build and run a flatland simulation trough the interface.
+
+Measurable goal: 7 out of 10 test users can build and run a flatland simulation through the interface.
 
 ## Description
 
@@ -43,22 +44,24 @@ The interface should be usable without any commercial LLM.
 
 ### Scope and First Steps
 
-Make the core functionality (env definition, sim with existing policy, evaluate results, train model) accessible through a chat interface.
+Make the core functionalities (environment definition, simulation with existing policy, evaluation of results, training of models) accessible through a chat interface.
 
-The scope is split into for parts with growing complexity:
-1. set up and running envs
+The scope is split into four parts with growing complexity:
+
+1. set up and run environments
 2. train a basic model
 3. define observations, rewards, and model architecture
 4. run benchmarks
 
-An mvp should include part 1 and 2, and explain the funcitonality through tutorials, knowlege base, etc.
+An mvp should include parts 1 and 2, and explain the funcitonality through tutorials, knowlege base, etc.
 
 The interface is limited to existing features and not a general programming interface.
 
 First steps:
-- Define the basic test cases users should be able to fulfill.
-- Define setup for interaction with LLM or other approach for handling natural language input.
-- Define roadmap incl. how to test with users.
+
+- define the basic test cases users should be able to fulfill
+- define setup for interaction with LLM or other approach for handling natural language input
+- define roadmap including how to test with users
 
 ### Skills Needed
 
