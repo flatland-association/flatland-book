@@ -33,6 +33,9 @@ Cf. notes from Flatland Community Workshop 2025:
 
 Credits to @manuschn 🎉🎉🎉🎉
 
+See also _Konfliktfreie Gleislayouts_ in [NTK_Mehr Bahn für die Schweiz](https://github.com/user-attachments/files/36022651/20231200_NTK_Mehr.Bahn.fur.die.Schweiz.pdf).
+
+
 ### Approach
 
 Knowledge gathering phase:
